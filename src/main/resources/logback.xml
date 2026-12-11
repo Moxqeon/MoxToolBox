@@ -1,0 +1,39 @@
+<configuration>
+    <conversionRule conversionWord="l" converterClass="org.moxqeon.slf4j.fix.LogFix"/>
+
+    <!-- 定义控制台输出的Appender -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{HH:mm:ss} [%l]: [%logger{0}] %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 定义RollingFileAppender，将日志输出到文件中，并支持日志文件的滚动 -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>./logs.log</file> <!-- 日志文件的路径和名称 -->
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{HH:mm:ss} [%l]: [%logger{0}] %msg%n</pattern>
+        </encoder>
+
+        <!-- 配置日志文件的滚动策略 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>./logs-%d{yyyy-MM-dd}.%i.log</fileNamePattern> <!-- 日志文件的命名规则 -->
+            <maxFileSize>1MB</maxFileSize> <!-- 单个日志文件的最大大小 -->
+            <maxHistory>7</maxHistory> <!-- 保留的历史日志文件数量 -->
+            <totalSizeCap>1GB</totalSizeCap> <!-- 所有历史日志文件的总大小上限 -->
+        </rollingPolicy>
+    </appender>
+
+    <!-- 配置Logger，指定日志记录级别和Appender -->
+<!--    <logger name="org.moxqeon.Main" level="DEBUG">-->
+<!--    </logger>-->
+
+    <!-- 配置根Logger，指定日志记录级别和Appender -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/> <!-- 将日志输出到控制台 -->
+        <appender-ref ref="FILE"/> <!-- 将日志输出到文件中 -->
+    </root>
+
+</configuration>

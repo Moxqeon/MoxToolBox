@@ -1,0 +1,61 @@
+plugins {
+    id("application")
+    id("com.gradleup.shadow") version "8.3.11"
+    id("java-library")
+    id("maven-publish")
+    id("org.openjfx.javafxplugin") version "0.1.0"
+}
+
+group = "com.github.Moxqeon"
+version = "v1.0.0"
+
+repositories {
+    maven {
+        name = "Jitpack"
+        url = "https://jitpack.io"
+    }
+    maven {
+        name = "Aliyun"
+        url = "https://maven.aliyun.com/repository/public"
+    }
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor("systems.manifold:manifold-props:2026.1.16")
+    annotationProcessor("systems.manifold:manifold-strings:2026.1.16")
+    annotationProcessor("systems.manifold:manifold-ext:2026.1.16")
+
+    api("com.github.Moxqeon:MoxApp:v1.0.2")
+    api("org.openjfx:javafx-controls:17.0.14:win")
+    api("org.openjfx:javafx-fxml:17.0.14:win")
+    api("org.openjfx:javafx-graphics:17.0.14:win")
+    api("org.openjfx:javafx-base:17.0.14:win")
+    compileOnly("org.jetbrains:annotations:26.1.0")
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks {
+    compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs += ["-Xplugin:Manifold"]
+        options.fork = true
+    }
+}
+
+application {
+    mainClass = "org.moxqeon.toolbox.Launcher"
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
