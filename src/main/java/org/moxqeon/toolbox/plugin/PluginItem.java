@@ -19,9 +19,9 @@ import java.util.function.Consumer;
  * </ul>
  */
 public final class PluginItem {
-    public @val Plugin plugin;
-    public @val Consumer<StackPane> uiConsumer;
-    public @val SimpleBooleanProperty selected;
+    @val Plugin plugin;
+    @val Consumer<StackPane> uiConsumer;
+    @val SimpleBooleanProperty selected;
 
     public PluginItem(@NotNull Plugin plugin, @NotNull Consumer<StackPane> uiConsumer) {
         this.plugin = plugin;
