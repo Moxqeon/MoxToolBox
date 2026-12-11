@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import org.moxqeon.app.App;
 import org.moxqeon.app.api.plugin.Plugin;
 
+
 /**
  * 工具箱的核心 JavaFX 应用类，是整个程序的图形界面入口。
  *
@@ -23,13 +24,11 @@ import org.moxqeon.app.api.plugin.Plugin;
 public class CoreApplication extends Application {
     public static CoreController controller;
     public static Scene scene;
-    public static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 2;
-    public static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 2;
 
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(CoreApplication.class.getResource("ui-config.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), WIDTH, HEIGHT);
+        Scene scene = new Scene(fxmlLoader.load(), ScreenSize.WIDTH, ScreenSize.HEIGHT);
         controller = fxmlLoader.getController();
         CoreApplication.scene = scene;
         stage.setTitle("Moxqeon的工具箱");
@@ -42,10 +41,14 @@ public class CoreApplication extends Application {
         controller.loadMenu();
         stage.setOnCloseRequest(event -> {
             App.EXECUTOR.shutdownNow();
-            for (Plugin plugin : App.pluginManager.plugins()) {
+            for (Plugin plugin : App.pluginManager.plugins())
                 plugin.disable();
-            }
             System.exit(0);
         });
+    }
+
+    public static final class ScreenSize {
+        public static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 2;
+        public static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 2;
     }
 }
