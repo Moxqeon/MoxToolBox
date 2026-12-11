@@ -8,6 +8,18 @@ import javafx.stage.Stage;
 import org.moxqeon.app.App;
 import org.moxqeon.app.api.plugin.Plugin;
 
+/**
+ * 工具箱的核心 JavaFX 应用类，是整个程序的图形界面入口。
+ *
+ * <p>作为 {@link Application} 的子类，负责在应用启动时完成以下初始化工作：</p>
+ * <ul>
+ *   <li>加载主界面布局文件 {@code ui-config.fxml}，构建主 {@link Scene}；</li>
+ *   <li>获取并缓存主界面控制器 {@link CoreController}；</li>
+ *   <li>初始化应用核心 {@link App}，并枚举、加载所有插件；</li>
+ *   <li>通过控制器填充主菜单；</li>
+ *   <li>注册窗口关闭回调，关闭线程池并禁用全部插件后退出。</li>
+ * </ul>
+ */
 public class CoreApplication extends Application {
     public static CoreController controller;
     public static Scene scene;
