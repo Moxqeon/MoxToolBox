@@ -40,6 +40,11 @@ java {
     }
 }
 
+javafx {
+    version = "17.0.14"
+    modules("javafx.controls", "javafx.graphics", "javafx.fxml")
+}
+
 tasks {
     compileJava {
         options.encoding = "UTF-8"

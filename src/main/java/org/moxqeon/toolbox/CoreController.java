@@ -13,7 +13,7 @@ import org.moxqeon.toolbox.plugin.PluginItem;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 
-public class CoreController {
+public final class CoreController {
     private final LinkedHashMap<String, PluginItem> plugins = new LinkedHashMap<>();
     @FXML
     private SplitPane menuPane;
