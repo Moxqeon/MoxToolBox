@@ -27,10 +27,14 @@ dependencies {
     annotationProcessor("systems.manifold:manifold-ext:2026.1.16")
 
     api("com.github.Moxqeon:MoxApp:1.0.4")
-    api("org.openjfx:javafx-controls:17.0.14:win")
-    api("org.openjfx:javafx-fxml:17.0.14:win")
-    api("org.openjfx:javafx-graphics:17.0.14:win")
-    api("org.openjfx:javafx-base:17.0.14:win")
+    api("org.openjfx:javafx-controls:17.0.14")
+    api("org.openjfx:javafx-fxml:17.0.14")
+    api("org.openjfx:javafx-graphics:17.0.14")
+    api("org.openjfx:javafx-base:17.0.14")
+    runtimeOnly("org.openjfx:javafx-controls:17.0.14:win")
+    runtimeOnly("org.openjfx:javafx-fxml:17.0.14:win")
+    runtimeOnly("org.openjfx:javafx-graphics:17.0.14:win")
+    runtimeOnly("org.openjfx:javafx-base:17.0.14:win")
     compileOnly("org.jetbrains:annotations:26.1.0")
 }
 
