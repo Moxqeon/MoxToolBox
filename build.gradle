@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.github.Moxqeon"
-version = "1.0.5"
+version = "1.0.6"
 
 repositories {
     maven {
@@ -45,12 +45,14 @@ javafx {
     modules("javafx.controls", "javafx.graphics", "javafx.fxml")
 }
 
-tasks {
-    compileJava {
-        options.encoding = "UTF-8"
-        options.compilerArgs += ["-Xplugin:Manifold"]
-        options.fork = true
-    }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.compilerArgs += ["-Xplugin:Manifold"]
+    options.fork = true
+}
+
+tasks.withType(GenerateModuleMetadata).configureEach {
+    enabled = false
 }
 
 application {
