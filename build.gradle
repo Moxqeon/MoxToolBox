@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.github.Moxqeon"
-version = "1.0.5"
+version = "1.0.6"
 
 repositories {
     maven {
@@ -51,6 +51,10 @@ tasks {
         options.compilerArgs += ["-Xplugin:Manifold"]
         options.fork = true
     }
+    withType(org.gradle.api.publish.tasks.GenerateModuleMetadata){
+        enabled = System.getenv("JITPACK") != "true"
+    }
+
 }
 
 application {
