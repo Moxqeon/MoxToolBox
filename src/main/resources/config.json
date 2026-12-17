@@ -1,1 +1,5 @@
-{}
+{
+  "WebSocket": {
+    "serverPort": 10800
+  }
+}

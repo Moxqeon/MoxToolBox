@@ -36,12 +36,12 @@ public class CoreApplication extends Application {
         stage.show();
         App.LOGGER.info("工具箱启动成功");
         App.init();
-        for (Plugin plugin : App.pluginManager.plugins())
+        for (Plugin plugin : App.PLUGIN_MANAGER.plugins())
             App.LOGGER.info("正在加载插件: {}", plugin.getName());
         controller.loadMenu();
         stage.setOnCloseRequest(event -> {
             App.EXECUTOR.shutdownNow();
-            for (Plugin plugin : App.pluginManager.plugins())
+            for (Plugin plugin : App.PLUGIN_MANAGER.plugins())
                 plugin.disable();
             System.exit(0);
         });

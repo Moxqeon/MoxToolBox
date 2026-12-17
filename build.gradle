@@ -7,9 +7,10 @@ plugins {
 }
 
 group = "com.github.Moxqeon"
-version = "1.0.11"
+version = "1.1.0"
 
 repositories {
+    mavenLocal()
     maven {
         name = "Jitpack"
         url = "https://jitpack.io"
@@ -26,7 +27,7 @@ dependencies {
     annotationProcessor("systems.manifold:manifold-strings:2026.1.16")
     annotationProcessor("systems.manifold:manifold-ext:2026.1.16")
 
-    api("com.github.Moxqeon:MoxApp:1.0.8")
+    api("com.github.Moxqeon:MoxApp:1.1.1")
     api("org.openjfx:javafx-controls:17.0.14:win")
     api("org.openjfx:javafx-fxml:17.0.14:win")
     api("org.openjfx:javafx-graphics:17.0.14:win")
@@ -53,6 +54,12 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.withType(GenerateModuleMetadata).configureEach {
     enabled = false
+}
+
+tasks.shadowJar {
+    manifest {
+        attributes('Multi-Release': true)
+    }
 }
 
 application {
